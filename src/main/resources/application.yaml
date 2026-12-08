@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: Quiz
+  datasource:
+    url: jdbc:postgresql://localhost:5432/quizapp_db
+    username: postgres
+    password: postgres
+
+    driver-class-name: org.postgresql.Driver
+
+
+server:
+  port: ${PORT:8080}
+
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: true
+
+app:
+  storage:
+    location: Uploads
