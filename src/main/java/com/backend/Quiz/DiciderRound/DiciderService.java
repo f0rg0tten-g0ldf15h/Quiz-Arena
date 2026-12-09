@@ -5,11 +5,13 @@ import com.backend.Quiz.GeneralRound.dto.GeneralRoundResponse;
 import com.backend.Quiz.Questions.Question;
 import com.backend.Quiz.Questions.QuestionRepository;
 import com.backend.Quiz.Questions.Round;
+import org.springframework.stereotype.Service;
 
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+@Service
 public class DiciderService {
     private final QuestionRepository questionRepository;
 

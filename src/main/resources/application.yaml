@@ -2,7 +2,7 @@ spring:
   application:
     name: Quiz
   datasource:
-    url: ${DB_URL}
+    url: jdbc:postgresql://localhost:5432/quizapp_db
     username: postgres
     password: postgres
 
