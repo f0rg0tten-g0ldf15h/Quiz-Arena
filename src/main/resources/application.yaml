@@ -2,17 +2,11 @@ spring:
   application:
     name: Quiz
   datasource:
-    url: jdbc:postgresql://localhost:5432/quizapp_db
+    url: ${DB_URL}
     username: postgres
     password: postgres
 
     driver-class-name: org.postgresql.Driver
-
-
-server:
-  port: ${PORT:8080}
-
-
 
   jpa:
     hibernate:
@@ -22,3 +16,6 @@ server:
 app:
   storage:
     location: Uploads
+
+server:
+  port: ${PORT:8080}
