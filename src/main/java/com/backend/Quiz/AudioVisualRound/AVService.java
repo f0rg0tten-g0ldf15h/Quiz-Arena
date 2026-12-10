@@ -1,91 +1,78 @@
 package com.backend.Quiz.AudioVisualRound;
 
+import com.backend.Quiz.AudioVisualRound.dto.AVRetrieve;
 import com.backend.Quiz.AudioVisualRound.dto.AVRoundResponse;
-import com.backend.Quiz.Questions.Round;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import com.backend.Quiz.Storage.FileStorageService;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.transaction.annotation.Transactional;
+import java.util.UUID;
+
 
 @Service
 public class AVService {
 
     private final AVQuestionRepository avQuestionRepository;
-    private final FileStorageService fileStorageService;
 
-    public AVService(
-            AVQuestionRepository avQuestionRepository,
-            FileStorageService fileStorageService) {
+    public AVService(AVQuestionRepository avQuestionRepository) {
         this.avQuestionRepository = avQuestionRepository;
-        this.fileStorageService = fileStorageService;
     }
-    public AVRoundResponse getQuestions() {
 
-        List<AVquestion> questions =
-                avQuestionRepository.findByRoundOrderByIdAsc(Round.AUDIO_VISUAL);
+    public AVRoundResponse getQuestions(){
+
+        List<AVquestions> questions = avQuestionRepository.findAll();
 
         Map<String, String> questionSet = new LinkedHashMap<>();
-        Map<String, String> answers = new LinkedHashMap<>();
-        Map<String, String> files = new LinkedHashMap<>();
+        Map<String, String> answerSet = new LinkedHashMap<>();
+        Map<String, String> filesUrl = new LinkedHashMap<>();
         Map<String, String> filetypes = new LinkedHashMap<>();
 
-        for (AVquestion question : questions) {
-
+        for (AVquestions question : questions) {
             String id = String.valueOf(question.getId());
 
             questionSet.put(id, question.getQuestionText());
-            answers.put(id, question.getCorrectAnswer());
-            files.put(id, question.getFilePath());
-            try {
-                filetypes.put(id, fileStorageService.getContentType(question.getFilePath()));
-            } catch (IOException e) {
-                throw new RuntimeException("Could not determine file type", e);
-            }
+            answerSet.put(id, question.getCorrectAnswer());
+
+            String fileType = question.getFileType();
+            filetypes.put(id, fileType);
+
         }
 
         AVRoundResponse response = new AVRoundResponse();
-
         response.setRound("AUDIO_VISUAL");
         response.setQuestion_set(questionSet);
-        response.setAnswers(answers);
-        response.setFiles(files);
+        response.setAnswers(answerSet);
+        response.setFilesUrl(filesUrl);
         response.setFiletypes(filetypes);
 
         return response;
     }
 
-    @Transactional
-    public AVquestion saveQuestion(
-            String questionText,
-            String correctAnswer,
-            MultipartFile file) throws Exception {
+    public String saveQuestion(AVRetrieve retrieve) throws IOException{
+        AVquestions question = new AVquestions();
 
-        String filePath = fileStorageService.saveFile(file, "Uploads");
+        question.setQuestionText(retrieve.getQuestion());
+        question.setCorrectAnswer(retrieve.getAnswer());
 
-        try {
-            AVquestion question = new AVquestion();
+        question.setFile(retrieve.getFile().getBytes());
 
-            question.setQuestionText(questionText);
-            question.setCorrectAnswer(correctAnswer);
-            question.setRound(Round.AUDIO_VISUAL);
-            question.setCategory(null);
-            question.setFilePath(filePath);
-            return avQuestionRepository.save(question);
+        question.setFileType(retrieve.getFile().getContentType());
 
-        } catch (Exception e) {
-            try {
-                fileStorageService.deleteFile(filePath);
-            } catch (Exception cleanupException) {
-                e.addSuppressed(cleanupException);
-            }
+        avQuestionRepository.save(question);
 
-            throw e;
-        }
+        return "Question saved successfully";
     }
+
+    public AVquestions getQuestion(Long id) {
+        return avQuestionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Question not found"));
+    }
+
 
 }
