@@ -7,16 +7,22 @@ import org.springframework.stereotype.Service;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import com.backend.Quiz.Storage.FileStorageService;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class AVService {
 
     private final AVQuestionRepository avQuestionRepository;
+    private final FileStorageService fileStorageService;
 
-    public AVService(AVQuestionRepository avQuestionRepository) {
+    public AVService(
+            AVQuestionRepository avQuestionRepository,
+            FileStorageService fileStorageService) {
         this.avQuestionRepository = avQuestionRepository;
+        this.fileStorageService = fileStorageService;
     }
-
     public AVRoundResponse getQuestions() {
 
         List<AVquestion> questions =
@@ -44,4 +50,35 @@ public class AVService {
 
         return response;
     }
+
+    @Transactional
+    public AVquestion saveQuestion(
+            String questionText,
+            String correctAnswer,
+            MultipartFile file) throws Exception {
+
+        String filePath = fileStorageService.saveFile(file, "Uploads");
+
+        try {
+            AVquestion question = new AVquestion();
+
+            question.setQuestionText(questionText);
+            question.setCorrectAnswer(correctAnswer);
+            question.setRound(Round.AUDIO_VISUAL);
+            question.setCategory(null);
+            question.setFilePath(filePath);
+
+            return avQuestionRepository.save(question);
+
+        } catch (Exception e) {
+            try {
+                fileStorageService.deleteFile(filePath);
+            } catch (Exception cleanupException) {
+                e.addSuppressed(cleanupException);
+            }
+
+            throw e;
+        }
+    }
+
 }

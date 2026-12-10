@@ -9,6 +9,10 @@ import org.springframework.stereotype.Service;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.Files;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.util.UUID;
 
 @Service
 public class FileStorageService {
@@ -42,5 +46,48 @@ public class FileStorageService {
             throw new RuntimeException("File cannot be read");
         }
         return resource;
+    }
+
+
+    public String saveFile(MultipartFile file, String folder) throws IOException {
+
+        if (file == null || file.isEmpty()) {
+            throw new IllegalArgumentException("File cannot be empty");
+        }
+
+        String originalName = file.getOriginalFilename();
+
+        String extension = "";
+
+        if (originalName != null && originalName.contains(".")) {
+            extension = originalName.substring(originalName.lastIndexOf("."));
+        }
+
+        String filename = UUID.randomUUID() + extension;
+
+        Path folderPath = storageLocation.resolve(folder).normalize();
+
+        if (!folderPath.startsWith(storageLocation)) {
+            throw new SecurityException("Invalid folder path");
+        }
+
+        Files.createDirectories(folderPath);
+
+        Path destination = folderPath.resolve(filename).normalize();
+
+        file.transferTo(destination);
+
+        return folder + "/" + filename;
+    }
+
+    public void deleteFile(String filePath) throws IOException {
+
+        Path file = storageLocation.resolve(filePath).normalize();
+
+        if (!file.startsWith(storageLocation)) {
+            throw new SecurityException("Invalid file path");
+        }
+
+        Files.deleteIfExists(file);
     }
 }

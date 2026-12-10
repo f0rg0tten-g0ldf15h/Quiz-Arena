@@ -1,6 +1,5 @@
 package com.backend.Quiz.AudioVisualRound;
 
-import com.backend.Quiz.Questions.Question;
 import com.backend.Quiz.Questions.Round;
 import org.springframework.data.jpa.repository.JpaRepository;
 

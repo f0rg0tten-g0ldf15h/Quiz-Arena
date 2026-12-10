@@ -10,8 +10,8 @@ import java.util.Map;
 @Setter
 @NoArgsConstructor
 public class AVRoundResponse {
-        private String round;
-        private Map<String, String> question_set;
-        private Map<String, String> answers;
+    private String round;
+    private Map<String, String> question_set;
+    private Map<String, String> answers;
     private Map<String, String> files;
 }
