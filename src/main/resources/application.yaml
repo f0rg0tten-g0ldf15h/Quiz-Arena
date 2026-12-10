@@ -2,9 +2,9 @@ spring:
   application:
     name: Quiz
   datasource:
-    url: jdbc:postgresql://localhost:5432/quizapp_db
-    username: postgres
-    password: postgres
+    url: ${S_DB_URL}
+    username: ${S_DB_USERNAME}
+    password: ${S_DB_PASSWORD}
 
     driver-class-name: org.postgresql.Driver
 
