@@ -90,4 +90,14 @@ public class FileStorageService {
 
         Files.deleteIfExists(file);
     }
+
+    public String getContentType(String filePath) throws IOException {
+        Path file = storageLocation.resolve(filePath).normalize();
+
+        if (!file.startsWith(storageLocation)) {
+            throw new SecurityException("Invalid file path");
+        }
+
+        return Files.probeContentType(file);
+    }
 }

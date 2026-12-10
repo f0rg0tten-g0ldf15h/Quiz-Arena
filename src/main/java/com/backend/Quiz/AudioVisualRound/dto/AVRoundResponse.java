@@ -14,4 +14,5 @@ public class AVRoundResponse {
     private Map<String, String> question_set;
     private Map<String, String> answers;
     private Map<String, String> files;
+    private Map<String, String> filetypes;
 }

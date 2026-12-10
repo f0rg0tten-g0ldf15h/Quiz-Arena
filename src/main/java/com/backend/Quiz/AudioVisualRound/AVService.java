@@ -4,6 +4,7 @@ import com.backend.Quiz.AudioVisualRound.dto.AVRoundResponse;
 import com.backend.Quiz.Questions.Round;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +32,7 @@ public class AVService {
         Map<String, String> questionSet = new LinkedHashMap<>();
         Map<String, String> answers = new LinkedHashMap<>();
         Map<String, String> files = new LinkedHashMap<>();
+        Map<String, String> filetypes = new LinkedHashMap<>();
 
         for (AVquestion question : questions) {
 
@@ -39,6 +41,11 @@ public class AVService {
             questionSet.put(id, question.getQuestionText());
             answers.put(id, question.getCorrectAnswer());
             files.put(id, question.getFilePath());
+            try {
+                filetypes.put(id, fileStorageService.getContentType(question.getFilePath()));
+            } catch (IOException e) {
+                throw new RuntimeException("Could not determine file type", e);
+            }
         }
 
         AVRoundResponse response = new AVRoundResponse();
@@ -47,6 +54,7 @@ public class AVService {
         response.setQuestion_set(questionSet);
         response.setAnswers(answers);
         response.setFiles(files);
+        response.setFiletypes(filetypes);
 
         return response;
     }
