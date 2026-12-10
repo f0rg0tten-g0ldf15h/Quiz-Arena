@@ -75,7 +75,6 @@ public class AVService {
             question.setRound(Round.AUDIO_VISUAL);
             question.setCategory(null);
             question.setFilePath(filePath);
-
             return avQuestionRepository.save(question);
 
         } catch (Exception e) {
