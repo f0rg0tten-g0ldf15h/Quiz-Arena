@@ -37,6 +37,10 @@ public class MultiDisciplinaryService {
         return getCategoryRound(Category.INTERNATIONAL_AFFAIRS);
     }
 
+    public MultiDisciplinaryRoundResponse getMultiDisciplinaryContemporaryRound() {
+        return getCategoryRound(Category.CONTEMPORARY_ISSUES);
+    }
+
     private MultiDisciplinaryRoundResponse getCategoryRound(Category category) {
 
         List<Question> questions =

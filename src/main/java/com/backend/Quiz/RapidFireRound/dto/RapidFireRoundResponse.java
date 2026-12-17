@@ -1,17 +1,19 @@
 package com.backend.Quiz.RapidFireRound.dto;
 
+import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.Map;
 
+@Data
 @Getter
 @Setter
 @NoArgsConstructor
 public class RapidFireRoundResponse {
+
     private String round;
-    private Map<String, String> question_set;
-    private Map<String, String> answers;
-    private Map<String, String> set;
+    private Map<String, RapidFireSetResponse> sets;
+
 }

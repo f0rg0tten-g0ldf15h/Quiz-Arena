@@ -56,4 +56,13 @@ public class MultiDisciplinaryController {
     public MultiDisciplinaryRoundResponse getInternationalQuestion() {
         return multiDisciplinaryService.getMultiDisciplinaryInternationalRound();
     }
+
+    @GetMapping("/CONTEMPORARY_ISSUES")
+    @Operation(
+            summary = "Get Contemporary issues questions",
+            description = "Returns all Contemporary issues questions with their answers"
+    )
+    public MultiDisciplinaryRoundResponse getContemporaryQuestion() {
+        return multiDisciplinaryService.getMultiDisciplinaryInternationalRound();
+    }
 }
