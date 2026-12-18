@@ -24,7 +24,7 @@ public class AVService {
         this.avQuestionRepository = avQuestionRepository;
     }
 
-    public AVRoundResponse getQuestions(){
+    public AVRoundResponse getQuestions() {
 
         List<AVquestions> questions = avQuestionRepository.findAll();
 
@@ -34,17 +34,22 @@ public class AVService {
         Map<String, String> filetypes = new LinkedHashMap<>();
 
         for (AVquestions question : questions) {
+
             String id = String.valueOf(question.getId());
 
             questionSet.put(id, question.getQuestionText());
             answerSet.put(id, question.getCorrectAnswer());
 
-            String fileType = question.getFileType();
-            filetypes.put(id, fileType);
+            filesUrl.put(
+                    id,
+                    "/api/audio-visual/file/" + id
+            );
 
+            filetypes.put(id, question.getFileType());
         }
 
         AVRoundResponse response = new AVRoundResponse();
+
         response.setRound("AUDIO_VISUAL");
         response.setQuestion_set(questionSet);
         response.setAnswers(answerSet);
