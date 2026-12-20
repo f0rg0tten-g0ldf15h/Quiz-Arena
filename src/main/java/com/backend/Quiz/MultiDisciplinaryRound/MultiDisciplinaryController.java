@@ -63,6 +63,6 @@ public class MultiDisciplinaryController {
             description = "Returns all Contemporary issues questions with their answers"
     )
     public MultiDisciplinaryRoundResponse getContemporaryQuestion() {
-        return multiDisciplinaryService.getMultiDisciplinaryInternationalRound();
+        return multiDisciplinaryService.getMultiDisciplinaryContemporaryRound();
     }
 }
